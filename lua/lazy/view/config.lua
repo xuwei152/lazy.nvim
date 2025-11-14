@@ -64,6 +64,12 @@ M.commands = {
     key_plugin = "u",
     plugins = true,
   },
+  ["update-latest"] = {
+    desc = "Update plugins to latest remote HEAD (ignore pin/version/lockfile)",
+    desc_plugin = "Update a plugin to latest remote HEAD (ignore pin/version/lockfile)",
+    id = 17,
+    plugins = true,
+  },
   sync = {
     button = true,
     desc = "Run install, clean and update",
