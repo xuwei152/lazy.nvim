@@ -362,7 +362,14 @@ M.checkout = {
     elseif self.plugin.commit then
       table.insert(args, self.plugin.commit)
     else
-      table.insert(args, target.commit)
+      -- When not pinned (no lock/tag/commit), attach HEAD to the branch instead of detaching to a commit
+      if target.branch then
+        table.insert(args, "-B")
+        table.insert(args, target.branch)
+        table.insert(args, target.commit)
+      else
+        table.insert(args, target.commit)
+      end
     end
 
     self:spawn("git", {

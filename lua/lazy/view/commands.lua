@@ -84,6 +84,33 @@ M.commands = {
   install = Manage.install,
   sync = Manage.sync,
   update = Manage.update,
+  ["update-latest"] = function(opts)
+    opts = opts or {}
+    --- ensure we have concrete plugin objects in opts.plugins; if none provided, operate on all
+    if not (opts.plugins and vim.tbl_count(opts.plugins) > 0) then
+      opts.plugins = {}
+      for _, p in pairs(Config.plugins) do
+        table.insert(opts.plugins, p)
+      end
+    end
+
+    -- temporarily clear versioning/pinning fields to force following remote HEAD
+    for _, plugin in pairs(opts.plugins) do
+      if type(plugin) == "string" then
+        plugin = Config.plugins[plugin]
+      end
+      if plugin then
+        plugin.commit = false
+        plugin.tag = false
+        plugin.version = false
+        plugin.pin = false
+      end
+    end
+
+    -- do not restore to lockfile targets during checkout
+    opts.lockfile = false
+    return Manage.update(opts)
+  end,
   check = Manage.check,
   restore = Manage.restore,
 }
